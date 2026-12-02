@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade Workshop</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#16252c;color:#f4eee0;font:15px system-ui,sans-serif}
+main{height:100svh;min-height:320px;display:grid;grid-template-rows:1fr auto}
+figure{margin:0;position:relative;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;image-rendering:pixelated}
+canvas:active{cursor:grabbing}
+#status{position:absolute;left:16px;bottom:14px;padding:12px;background:#15262d}
+nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:12px clamp(12px,3vw,44px) max(12px,env(safe-area-inset-bottom));background:#18282f;border-top:1px solid #51636a}
+h1{font-size:17px;font-weight:650;letter-spacing:.02em;margin:0}
+.controls,.views{display:flex;align-items:center;gap:4px}
+button{font:inherit;background:transparent;border:1px solid transparent;padding:7px 10px;color:#ccdad9;cursor:pointer;border-radius:3px}
+button:hover{background:#2a3c43}button:focus-visible{outline:2px solid #f5d097;outline-offset:2px}
+.views button[aria-pressed=true]{background:#354750;color:#fff1d7}
+#power{margin-left:8px;border-color:#53666e}
+#power::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;vertical-align:2px;border-radius:50%;background:#687880}
+#power[aria-pressed=true]::before{background:#9ce9d9}
+@media(max-width:620px){nav{justify-content:center;gap:8px}h1{font-size:15px}.controls{justify-content:center;flex-wrap:wrap}button{font-size:13px;padding:7px}#power{margin-left:2px}}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<figure>
+<canvas aria-label="A low-poly workshop with an illuminated control bench and drafting screens. Drag sideways to look around."></canvas>
+<p id="status" role="status" hidden>This scene needs WebGL. Enable graphics acceleration or try another browser.</p>
+</figure>
+<nav aria-label="Workshop viewer">
+<h1>Arcade Workshop</h1>
+<div class="controls">
+<div class="views" role="group" aria-label="Camera">
+<button data-view="overview" aria-pressed="true">Overview</button>
+<button data-view="bench" aria-pressed="false">Bench</button>
+<button data-view="schematics" aria-pressed="false">Schematics</button>
+</div>
+<button id="power" aria-pressed="true">Console power</button>
+</div>
+</nav>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="workshop.js"></script>
+</body>
+</html>
